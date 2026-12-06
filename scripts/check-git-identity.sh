@@ -12,8 +12,12 @@ fi
 base="$1"
 head="$2"
 
-merge_base="$(git merge-base "$base" "$head")"
-range="${merge_base}..${head}"
+range="${base}..${head}"
+
+if ! commits="$(git rev-list --reverse "$range")"; then
+  echo "error: failed to enumerate commits in ${range}" >&2
+  exit 2
+fi
 
 total=0
 offenders=0
@@ -59,7 +63,7 @@ while IFS= read -r sha; do
     echo "     author:    ${author_name} <${author_email}>"
     echo "     committer: ${committer_name} <${committer_email}>"
   fi
-done < <(git rev-list --reverse "$range")
+done <<< "$commits"
 
 if [ "$offenders" -gt 0 ]; then
   echo
