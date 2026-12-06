@@ -1,0 +1,23 @@
+name: Git Identity
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-git-identity:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check every commit identity
+        env:
+          BASE_REF: origin/${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash scripts/check-git-identity.sh "$BASE_REF" "$HEAD_SHA"
