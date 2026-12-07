@@ -50,3 +50,15 @@ and `main` is untouched. No mainnet deploy was performed by any of this work.
 ### Resume after the Claude/Codex limits reset
 1. Review the branches above; merge them into `develop` (CTO merge, board keeps `main`).
 2. Continue week-2 work from `sdk-hardening-plan` on COM-4.
+
+## ⏸ Track paused — 2026-12-07
+
+Board decision: while the Claude/Codex plans are $20, this SDK is **paused**; only the Go
+SDK + near-cli-go continue. Nothing was merged, nothing was deleted, `main` is untouched.
+All week-1 branches listed above are on GitHub and stay there unchanged.
+
+To resume: reopen the paused tasks (backlog on COM-4), review the branches above, merge
+them into `develop`, then continue from `sdk-hardening-plan` on COM-4.
+
+Top open risk when resuming: ~44 Tgas per trivial call. Pending board decision: whether to
+rewrite history to drop the committed test key.
